@@ -1,26 +1,288 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #030303;
+  --foreground: #f4f4f5;
+  --glass-bg: rgba(15, 15, 17, 0.45);
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --glass-highlight: rgba(255, 255, 255, 0.15);
+  --silver-glow: rgba(255, 255, 255, 0.05);
 }
 
-@theme inline {
+@theme {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  position: relative;
+  min-height: 100vh;
 }
+
+/* Futuristic Liquid Glass Theme & Utilities */
+
+.liquid-grid {
+  background-image: 
+    radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+    linear-gradient(to right, rgba(255, 255, 255, 0.01) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.01) 1px, transparent 1px);
+  background-size: 40px 40px, 80px 80px, 80px 80px;
+}
+
+.liquid-glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(24px) saturate(140%);
+  -webkit-backdrop-filter: blur(24px) saturate(140%);
+  border: 1px solid var(--glass-border);
+  box-shadow: 
+    inset 0 1px 1px rgba(255, 255, 255, 0.05),
+    0 4px 30px rgba(0, 0, 0, 0.8),
+    0 10px 50px rgba(0, 0, 0, 0.6);
+  transition: border-color 0.3s cubic-bezier(0.25, 0.8, 0.25, 1),
+              background 0.3s cubic-bezier(0.25, 0.8, 0.25, 1),
+              box-shadow 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.liquid-glass:hover {
+  background: rgba(20, 20, 22, 0.6);
+  border-color: var(--glass-highlight);
+  box-shadow: 
+    inset 0 1px 2px rgba(255, 255, 255, 0.1),
+    0 12px 40px rgba(255, 255, 255, 0.02),
+    0 4px 30px rgba(0, 0, 0, 0.9);
+}
+
+.liquid-glass-intense {
+  background: rgba(25, 25, 28, 0.8);
+  backdrop-filter: blur(30px);
+  -webkit-backdrop-filter: blur(30px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow: 
+    inset 0 1px 2px rgba(255, 255, 255, 0.1),
+    0 8px 32px rgba(0, 0, 0, 0.9);
+}
+
+/* Chrome/Silver metal text gradients */
+.text-silver-chrome {
+  background: linear-gradient(
+    135deg,
+    #ffffff 0%,
+    #e4e4e7 35%,
+    #a1a1aa 70%,
+    #ffffff 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow: 0 0 40px rgba(255, 255, 255, 0.1);
+}
+
+.text-silver-dark {
+  background: linear-gradient(
+    135deg,
+    #a1a1aa 0%,
+    #71717a 50%,
+    #3f3f46 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Custom Scrollbar for extreme 2026 aesthetics */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #050505;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #27272a;
+  border-radius: 9999px;
+  border: 1px solid #09090b;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #3f3f46;
+}
+
+/* Bouncy Elastic Animations */
+@keyframes elastic-bounce {
+  0% { transform: scale(1); }
+  30% { transform: scale(1.04); }
+  50% { transform: scale(0.98); }
+  70% { transform: scale(1.01); }
+  100% { transform: scale(1); }
+}
+
+.animate-elastic {
+  animation: elastic-bounce 0.6s cubic-bezier(0.25, 0.8, 0.25, 1.4);
+}
+
+@keyframes liquid-drift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.liquid-bg-flow {
+  background: linear-gradient(120deg, #050505, #121215, #08080a, #16161a, #030303);
+  background-size: 400% 400%;
+  animation: liquid-drift 25s ease infinite;
+}
+
+/* Slider custom styles */
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type="range"]::-webkit-slider-runnable-track {
+  background: rgba(255, 255, 255, 0.08);
+  height: 4px;
+  border-radius: 2px;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  margin-top: -6px;
+  background-color: #ffffff;
+  border: 2px solid #09090b;
+  height: 16px;
+  width: 16px;
+  border-radius: 50%;
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
+  transition: transform 0.1s cubic-bezier(0.175, 0.885, 0.32, 1.275), background-color 0.2s;
+}
+
+input[type="range"]::-webkit-slider-thumb:hover {
+  transform: scale(1.25);
+  background-color: #e4e4e7;
+}
+
+/* Custom switch / checkbox */
+.custom-checkbox {
+  position: relative;
+  appearance: none;
+  width: 32px;
+  height: 18px;
+  background-color: rgba(255, 255, 255, 0.1);
+  border-radius: 9px;
+  outline: none;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.custom-checkbox:checked {
+  background-color: #ffffff;
+}
+
+.custom-checkbox::before {
+  content: "";
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  top: 2px;
+  left: 2px;
+  background-color: #09090b;
+  transition: transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1.4);
+}
+
+.custom-checkbox:checked::before {
+  transform: translateX(14px);
+  background-color: #000000;
+}
+
+/* ══════════════════════════════════════════════
+   PRINT / PDF EXPORT STYLES
+   ══════════════════════════════════════════════ */
+@media print {
+  /* Force white background, black text for print */
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+    font-size: 11pt;
+  }
+
+  /* Hide interactive / navigation elements */
+  header nav,
+  button,
+  input[type="range"],
+  input[type="checkbox"],
+  select,
+  .fixed,
+  [class*="sidebar"],
+  [class*="FAB"],
+  [class*="animate-ping"],
+  [class*="animate-pulse"] {
+    display: none !important;
+  }
+
+  /* Show header brand only */
+  header {
+    position: static !important;
+    border-bottom: 1px solid #ccc;
+    padding: 8pt 12pt;
+    background: #ffffff !important;
+    backdrop-filter: none !important;
+  }
+
+  /* Flatten glass panels for print */
+  .liquid-glass,
+  .liquid-glass-intense {
+    background: #f9f9f9 !important;
+    border: 1px solid #ddd !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    break-inside: avoid;
+  }
+
+  /* KPI cards side by side */
+  main {
+    display: block !important;
+    padding: 12pt !important;
+  }
+
+  /* Canvas charts render as-is (browsers capture canvas as image) */
+  canvas {
+    max-width: 100%;
+    break-inside: avoid;
+  }
+
+  /* Insight callouts */
+  .grid {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 8pt !important;
+  }
+
+  /* Page breaks */
+  .liquid-glass {
+    page-break-inside: avoid;
+  }
+
+  /* Ensure text is visible */
+  * {
+    color: #111 !important;
+    text-shadow: none !important;
+  }
+
+  /* Show print-only elements */
+  .print-only { display: block !important; }
+  .no-print   { display: none  !important; }
+}
+
